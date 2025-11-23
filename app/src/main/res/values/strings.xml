@@ -1,0 +1,15 @@
+<resources>
+    <string name="app_name">PixBitSolutions</string>
+    <string name="curve_app">Log in to your Tenant App account to access</string>
+    <string name="curve_app2">services and facilities</string>
+    <string name="user_name">Username</string>
+    <string name="enter_your_username">Username</string>
+    <string name="password">Password</string>
+    <string name="enter_your_password">Password</string>
+
+    <string name="register">Registration</string>
+    <string name="employees">Employees</string>
+    <string name="add_an_employee">Add an employee</string>
+    <string name="profile_details">Profile Details</string>
+
+</resources>
