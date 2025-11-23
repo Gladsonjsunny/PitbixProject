@@ -80,17 +80,7 @@ fun LoginScreen(
     }
 
     when {
-        loginState.isLoading -> {
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(16.dp),
-                contentAlignment = Alignment.Center
-            ) {
 
-                CircularProgressIndicator(color = Color.Blue)
-            }
-        }
 
         loginState.response != null -> {
             LaunchedEffect(loginState.response) {
@@ -113,116 +103,139 @@ fun LoginScreen(
         loginState.errorCode != null -> {
             LaunchedEffect(loginState.errorCode) {
                 loginState.errorCode?.let {
-                   if(it == 401){
-                       Toast.makeText(context, "UnAuthenticated", Toast.LENGTH_SHORT).show()
-                   }else if(it == 403){
-                       Toast.makeText(context, loginState.errorMsg, Toast.LENGTH_SHORT).show()
-                   }else{
-                       Toast.makeText(context, loginState.errorMsg, Toast.LENGTH_SHORT).show()
-                   }
+                    if (it == 401) {
+                        Toast.makeText(context, "UnAuthenticated", Toast.LENGTH_SHORT).show()
+                    } else if (it == 403) {
+                        Toast.makeText(context, loginState.errorMsg, Toast.LENGTH_SHORT).show()
+                    } else {
+                        Toast.makeText(context, loginState.errorMsg, Toast.LENGTH_SHORT).show()
+                    }
                 }
             }
         }
     }
 
-
-    Column(
-        modifier = modifier
-            .fillMaxSize()
-            .background(Color(0xFFEFF5FA))
-            ,
-        horizontalAlignment = Alignment.CenterHorizontally
-
-    ) {
-
+    Box(modifier = Modifier.fillMaxSize()) {
         Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(25.dp)
-        ) {
-            Spacer(modifier = Modifier.height(100.dp))
-            CommonText(
-                text = "Welcome Back",
-                fontFamily = AppFonts.fontInterSemiBold,
-                fontSize = 32.sp,
-                color = TextColor
-            )
-            CommonText(
-                text = "Please login to your account",
-                fontFamily = AppFonts.fontInterRegular,
-                fontSize = 16.sp,
-                color = TextColor
-            )
-            Spacer(modifier = Modifier.height(80.dp))
-        }
+            modifier = modifier
+                .fillMaxSize()
+                .background(Color(0xFFEFF5FA)),
+            horizontalAlignment = Alignment.CenterHorizontally
 
+        )
+        {
 
-        Box(modifier =Modifier
-            .fillMaxWidth().fillMaxHeight()
-            .background(color = backgroundColor,
-                shape = RoundedCornerShape(topStart = 15.dp, topEnd = 15.dp))
-            .padding(25.dp)
-
-        ) {
-            Column() {
-
-                CommonOutlinedTextField(
-                    textState = email,
-                    onTextChange={email=it},
-                    title="Email",
-                    usernameError=false,
-                    startIcon = R.drawable.mail_icon
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(25.dp)
+            ) {
+                Spacer(modifier = Modifier.height(100.dp))
+                CommonText(
+                    text = "Welcome Back",
+                    fontFamily = AppFonts.fontInterSemiBold,
+                    fontSize = 32.sp,
+                    color = TextColor
                 )
-                Spacer(modifier = Modifier.height(10.dp))
-                CommonPasswordTextField(
-                    password=password,
-                    onPasswordChange={password=it},
-                    placeholderText="Password",
-                    passwordError=false,
-                    startIcon = R.drawable.key_icon
+                CommonText(
+                    text = "Please login to your account",
+                    fontFamily = AppFonts.fontInterRegular,
+                    fontSize = 16.sp,
+                    color = TextColor
                 )
-                Spacer(modifier = Modifier.height(20.dp))
-                CommonButton(
-                    text = "Sign In",
-                    enable=isButtonEnable,
-                    onClick={
-                        scope.launch {
-                            if (isConnected.not()) {
-                                Toast.makeText(context, "Please check your network connection", Toast.LENGTH_SHORT)
-                                    .show()
-                                return@launch
-                            }
-                            if (email.isNotBlank() && password.isNotBlank()) {
-                                viewModel.getLogin(email = email, password = password)
-                            }
-                        }
+                Spacer(modifier = Modifier.height(80.dp))
+            }
 
-                    }
-                )
-                Spacer(modifier = Modifier.height(10.dp))
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clickable{
-                            navController.apply {
-                                navigate(NavigationScreen.RegistrationScreen.route){
-                                    popUpTo(NavigationScreen.RegistrationScreen.route){inclusive=true}
+
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .fillMaxHeight()
+                    .background(
+                        color = backgroundColor,
+                        shape = RoundedCornerShape(topStart = 15.dp, topEnd = 15.dp)
+                    )
+                    .padding(25.dp)
+
+            ) {
+                Column() {
+
+                    CommonOutlinedTextField(
+                        textState = email,
+                        onTextChange = { email = it },
+                        title = "Email",
+                        usernameError = false,
+                        startIcon = R.drawable.mail_icon
+                    )
+                    Spacer(modifier = Modifier.height(10.dp))
+                    CommonPasswordTextField(
+                        password = password,
+                        onPasswordChange = { password = it },
+                        placeholderText = "Password",
+                        passwordError = false,
+                        startIcon = R.drawable.key_icon
+                    )
+                    Spacer(modifier = Modifier.height(20.dp))
+                    CommonButton(
+                        text = "Sign In",
+                        enable = isButtonEnable,
+                        onClick = {
+                            scope.launch {
+                                if (isConnected.not()) {
+                                    Toast.makeText(
+                                        context,
+                                        "Please check your network connection",
+                                        Toast.LENGTH_SHORT
+                                    )
+                                        .show()
+                                    return@launch
+                                }
+                                if (email.isNotBlank() && password.isNotBlank()) {
+                                    viewModel.getLogin(email = email, password = password)
                                 }
                             }
+
                         }
-                        ,
-                    horizontalArrangement = Arrangement.Center
-                ){
-                    CommonText(
-                        text = "Register Now",
-                        fontFamily = AppFonts.fontInterMedium,
-                        fontSize=12.sp,
-                        color=TextColor
                     )
+                    Spacer(modifier = Modifier.height(10.dp))
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clickable {
+                                navController.apply {
+                                    navigate(NavigationScreen.RegistrationScreen.route) {
+                                        popUpTo(NavigationScreen.RegistrationScreen.route) {
+                                            inclusive = true
+                                        }
+                                    }
+                                }
+                            },
+                        horizontalArrangement = Arrangement.Center
+                    ) {
+                        CommonText(
+                            text = "Register Now",
+                            fontFamily = AppFonts.fontInterMedium,
+                            fontSize = 12.sp,
+                            color = TextColor
+                        )
+                    }
+
+
                 }
+            }
+        }
 
+        if (loginState.isLoading) {
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(16.dp),
+                contentAlignment = Alignment.Center
+            ) {
 
+                CircularProgressIndicator(color = Color.Blue)
             }
         }
     }
+
 }

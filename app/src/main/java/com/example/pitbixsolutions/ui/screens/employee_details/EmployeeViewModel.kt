@@ -5,10 +5,8 @@ import androidx.lifecycle.viewModelScope
 import androidx.paging.PagingData
 import androidx.paging.cachedIn
 import com.example.pitbixsolutions.data.model.employee.EmployeeData
-import com.example.pitbixsolutions.data.model.service_request_list.ServiceList
 import com.example.pitbixsolutions.data.repository.remote.employee_repo.EmployeeRepository
 import com.example.pitbixsolutions.datastore.UserPreferences
-import com.example.pitbixsolutions.ui.screens.authscreens.RegistrationState
 import com.example.pitbixsolutions.utility.Resource
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow

@@ -73,17 +73,7 @@ fun RegistrationScreen(
     }
 
     when {
-        registerState.isLoading -> {
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(16.dp),
-                contentAlignment = Alignment.Center
-            ) {
 
-                CircularProgressIndicator(color = Color.Blue)
-            }
-        }
 
         registerState.response != null -> {
             LaunchedEffect(registerState.response) {
@@ -117,117 +107,132 @@ fun RegistrationScreen(
     }
 
 
+    Box(modifier = Modifier.fillMaxSize()) {
+        Column(
+            modifier = modifier
+                .fillMaxSize()
+                .background(Color(0xFFEFF5FA)),
+            horizontalAlignment = Alignment.CenterHorizontally
 
-    Column(
-        modifier = modifier
-            .fillMaxSize()
-            .background(Color(0xFFEFF5FA)),
-        horizontalAlignment = Alignment.CenterHorizontally
+        )
+        {
+            Row(
+                modifier=modifier
+                    .fillMaxWidth()
+                    .padding(20.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.Start
+            ) {
+                Column() {
+                    CommonText(
+                        text = "Enter Name",
+                        fontFamily = AppFonts.fontInterSemiBold,
+                        fontSize=12.sp,
+                        color=TextColor
+                    )
+                    Spacer(modifier = Modifier.height(10.dp))
+                    CommonOutlinedTextField(
+                        textState = name,
+                        onTextChange={name=it},
+                        title="Name",
+                        usernameError=true
+                    )
+                    Spacer(modifier = Modifier.height(10.dp))
+                    CommonText(
+                        text = "Email",
+                        fontFamily = AppFonts.fontInterSemiBold,
+                        fontSize=12.sp,
+                        color=TextColor
+                    )
+                    Spacer(modifier = Modifier.height(10.dp))
+                    CommonOutlinedTextField(
+                        textState = email,
+                        onTextChange={email=it},
+                        title="Enter Mail Address",
+                        usernameError=true
+                    )
+                    Spacer(modifier = Modifier.height(10.dp))
+                    CommonText(
+                        text = "Password",
+                        fontFamily = AppFonts.fontInterSemiBold,
+                        fontSize=12.sp,
+                        color=TextColor
+                    )
+                    Spacer(modifier = Modifier.height(10.dp))
+                    CommonPasswordTextField(
+                        password=password,
+                        onPasswordChange={password=it},
+                        placeholderText="Enter Password (eg:glad@Gjs123)",
+                        passwordError=true
+                    )
+                    Spacer(modifier = Modifier.height(10.dp))
+                    CommonText(
+                        text = "Confirm Password",
+                        fontFamily = AppFonts.fontInterSemiBold,
+                        fontSize=12.sp,
+                        color=TextColor
+                    )
+                    Spacer(modifier = Modifier.height(10.dp))
+                    CommonPasswordTextField(
+                        password=confirmPassword,
+                        onPasswordChange={confirmPassword=it},
+                        placeholderText="Enter Password",
+                        passwordError=true,
+                    )
 
-    ) {
-        Row(
-            modifier=modifier
-                .fillMaxWidth()
-                .padding(20.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.Start
-        ) {
-            Column() {
-                CommonText(
-                    text = "Enter Name",
-                    fontFamily = AppFonts.fontInterSemiBold,
-                    fontSize=12.sp,
-                    color=TextColor
-                )
-                Spacer(modifier = Modifier.height(10.dp))
-                CommonOutlinedTextField(
-                    textState = name,
-                    onTextChange={name=it},
-                    title="Name",
-                    usernameError=true
-                )
-                Spacer(modifier = Modifier.height(10.dp))
-                CommonText(
-                    text = "Email",
-                    fontFamily = AppFonts.fontInterSemiBold,
-                    fontSize=12.sp,
-                    color=TextColor
-                )
-                Spacer(modifier = Modifier.height(10.dp))
-                CommonOutlinedTextField(
-                    textState = email,
-                    onTextChange={email=it},
-                    title="Enter Mail Address",
-                    usernameError=true
-                )
-                Spacer(modifier = Modifier.height(10.dp))
-                CommonText(
-                    text = "Password",
-                    fontFamily = AppFonts.fontInterSemiBold,
-                    fontSize=12.sp,
-                    color=TextColor
-                )
-                Spacer(modifier = Modifier.height(10.dp))
-                CommonPasswordTextField(
-                    password=password,
-                    onPasswordChange={password=it},
-                    placeholderText="Enter Password (eg:glad@Gjs123)",
-                    passwordError=true
-                )
-                Spacer(modifier = Modifier.height(10.dp))
-                CommonText(
-                    text = "Confirm Password",
-                    fontFamily = AppFonts.fontInterSemiBold,
-                    fontSize=12.sp,
-                    color=TextColor
-                )
-                Spacer(modifier = Modifier.height(10.dp))
-                CommonPasswordTextField(
-                    password=confirmPassword,
-                    onPasswordChange={confirmPassword=it},
-                    placeholderText="Enter Password",
-                    passwordError=true,
-                )
-
-                Spacer(modifier = Modifier.height(20.dp))
-                CommonButton(
-                    text = "Register",
-                    enable=isButtonEnable,
-                    onClick={
-                        scope.launch {
-                            when{
-                                name.isBlank() || !name.isValidName()->{
-                                    Toast.makeText(context, "Name only contains characters", Toast.LENGTH_SHORT).show()
-                                }
-                                email.isBlank() || !email.isValidEmail()->{
-                                    Toast.makeText(context, "Email is not valid", Toast.LENGTH_SHORT).show()
-                                }
+                    Spacer(modifier = Modifier.height(20.dp))
+                    CommonButton(
+                        text = "Register",
+                        enable=isButtonEnable,
+                        onClick={
+                            scope.launch {
+                                when{
+                                    name.isBlank() || !name.isValidName()->{
+                                        Toast.makeText(context, "Name only contains characters", Toast.LENGTH_SHORT).show()
+                                    }
+                                    email.isBlank() || !email.isValidEmail()->{
+                                        Toast.makeText(context, "Email is not valid", Toast.LENGTH_SHORT).show()
+                                    }
 //                                password.isBlank() || !password.trim().isValidPassword()->{
 //                                    Toast.makeText(context, "password is not valid", Toast.LENGTH_SHORT).show()
 //                                }
-                                !isPasswordMatch(password,confirmPassword)->{
-                                    Toast.makeText(context, "password and confirm password should match", Toast.LENGTH_SHORT).show()
-                                }
-
-                                else ->{
-                                    if (isConnected.not()) {
-                                        Toast.makeText(context, "Please check your network connection", Toast.LENGTH_SHORT)
-                                            .show()
-                                        return@launch
+                                    !isPasswordMatch(password,confirmPassword)->{
+                                        Toast.makeText(context, "password and confirm password should match", Toast.LENGTH_SHORT).show()
                                     }
-                                    if (name.isNotBlank() && email.isNotBlank() && confirmPassword.isNotBlank()) {
-                                        viewModel.getRegister(name=name,email = email, password = password, confirmPassword = confirmPassword)
+
+                                    else ->{
+                                        if (isConnected.not()) {
+                                            Toast.makeText(context, "Please check your network connection", Toast.LENGTH_SHORT)
+                                                .show()
+                                            return@launch
+                                        }
+                                        if (name.isNotBlank() && email.isNotBlank() && confirmPassword.isNotBlank()) {
+                                            viewModel.getRegister(name=name,email = email, password = password, confirmPassword = confirmPassword)
+                                        }
                                     }
                                 }
                             }
+
                         }
+                    )
+                }
 
-                    }
-                )
             }
+        }
 
+       if( registerState.isLoading ) {
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(16.dp),
+            contentAlignment = Alignment.Center
+        ) {
+
+            CircularProgressIndicator(color = Color.Blue)
         }
     }
+    }
+
 
 
 }

@@ -79,17 +79,7 @@ fun EmployeeDetails(
     }
 
     when {
-        employeeState.isLoading -> {
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(16.dp),
-                contentAlignment = Alignment.Center
-            ) {
 
-                CircularProgressIndicator(color = Color.Blue)
-            }
-        }
 
         employeeState.response != null -> {
             LaunchedEffect(employeeState.response) {
@@ -115,54 +105,72 @@ fun EmployeeDetails(
             }
         }
     }
-
-
-    Column(
-        modifier = modifier
+    Box(
+        modifier = Modifier
             .fillMaxSize()
-            .background(Color.White),
-        verticalArrangement = Arrangement.Top,
-        horizontalAlignment = Alignment.CenterHorizontally
-
+            .background(Color.White)
     ) {
-        LazyColumn(
-            modifier=modifier
+        Column(
+            modifier = modifier
                 .fillMaxSize()
-                .weight(1f)
-                .padding(10.dp)
-            , verticalArrangement = Arrangement.spacedBy(16.dp)
-        ) {
-            item {
-                employeeData?.let {
-                    ProfileHeader(
-                        data = it
-                    )
-                    Spacer(modifier = modifier.height(5.dp))
-                    PersonalDetails(
-                        data = it
-                    )
-                    Spacer(modifier = modifier.height(5.dp))
-                    Resume(
-                        data = it
-                    )
-                    Spacer(modifier = modifier.height(5.dp))
+                .background(Color.White),
+            verticalArrangement = Arrangement.Top,
+            horizontalAlignment = Alignment.CenterHorizontally
 
-                    Scheme(
-                        data = it
-                    )
+        )
+        {
+            LazyColumn(
+                modifier=modifier
+                    .fillMaxSize()
+                    .weight(1f)
+                    .padding(10.dp)
+                , verticalArrangement = Arrangement.spacedBy(16.dp)
+            ) {
+                item {
+                    employeeData?.let {
+                        ProfileHeader(
+                            data = it
+                        )
+                        Spacer(modifier = modifier.height(5.dp))
+                        PersonalDetails(
+                            data = it
+                        )
+                        Spacer(modifier = modifier.height(5.dp))
+                        Resume(
+                            data = it
+                        )
+                        Spacer(modifier = modifier.height(5.dp))
 
+                        Scheme(
+                            data = it
+                        )
+
+                    }
                 }
-            }
-            itemsIndexed(monthlyPaymentList) { index, item ->
-                PaymentDetails(
-                    data = item,
-                    count = index+1
-                )
-            }
+                itemsIndexed(monthlyPaymentList) { index, item ->
+                    PaymentDetails(
+                        data = item,
+                        count = index+1
+                    )
+                }
 
 
+            }
+        }
+
+       if(employeeState.isLoading) {
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(16.dp),
+            contentAlignment = Alignment.Center
+        ) {
+            CircularProgressIndicator(color = Color.Blue)
         }
     }
+    }
+
+
 }
 
 @Composable
