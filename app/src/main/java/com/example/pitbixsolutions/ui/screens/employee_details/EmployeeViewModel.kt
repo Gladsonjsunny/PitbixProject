@@ -23,10 +23,6 @@ class EmployeeViewModel @Inject constructor(
     private val userPreferences: UserPreferences
 ): ViewModel() {
 
-    private val _serviceList =
-        MutableStateFlow<PagingData<ServiceList>>(PagingData.empty())
-    val serviceList: StateFlow<PagingData<ServiceList>> get() = _serviceList
-
     private val _employeeList =
         MutableStateFlow<PagingData<EmployeeData>>(PagingData.empty())
     val employeeList: StateFlow<PagingData<EmployeeData>> get() = _employeeList

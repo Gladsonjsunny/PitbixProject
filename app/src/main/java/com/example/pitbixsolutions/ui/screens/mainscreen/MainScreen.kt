@@ -55,7 +55,11 @@ fun MainScreen()
         floatingActionButton ={
             if(!shouldShowBack){
                 FloatingActionButton(
-                    onClick = {},
+                    onClick = {
+                        navController.apply {
+                            navigate(NavigationScreen.AddEmployeesScreen.route)
+                        }
+                    },
                     shape = CircleShape,
                     modifier = Modifier
                         .padding(bottom = 40.dp),

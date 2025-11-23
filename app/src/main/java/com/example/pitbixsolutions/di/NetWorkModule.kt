@@ -62,7 +62,7 @@ object NetWorkModule {
 
     @Provides
     @Singleton
-    fun provideServiceRepository(api: ApiService): EmployeeRepository {
+    fun provideEmployeeRepository(api: ApiService): EmployeeRepository {
         return EmployeeRepositoryImpl(api)
     }
 
