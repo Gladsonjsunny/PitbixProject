@@ -539,7 +539,8 @@ fun PaymentDetails(
                 0.5.dp,
                 color = borderColor2, shape = RoundedCornerShape(12.dp)
             )
-    ) {
+    )
+    {
         Column(
             modifier =modifier.fillMaxWidth()
         ) {
