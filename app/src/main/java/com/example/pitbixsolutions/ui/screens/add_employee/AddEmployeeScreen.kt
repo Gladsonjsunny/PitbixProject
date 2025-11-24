@@ -74,6 +74,9 @@ fun AddEmployeeScreen(
     navController: NavHostController,
     modifier: Modifier = Modifier
 ) {
+    /**
+     * the final github push
+     */
     val employeeAddViewModel: AddEmpViewModel = hiltViewModel()
     var step = remember { mutableStateOf("") }
     var name = remember { mutableStateOf("") }
