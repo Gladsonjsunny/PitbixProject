@@ -1,5 +1,7 @@
 package com.example.pitbixsolutions.ui.screens.add_employee
 
+import android.os.Build
+import androidx.annotation.RequiresApi
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -69,6 +71,7 @@ import com.example.pitbixsolutions.ui.theme.placeHolderColor
 import com.example.pitbixsolutions.utility.AppFonts
 import java.time.LocalDate
 
+@RequiresApi(Build.VERSION_CODES.O)
 @Composable
 fun AddEmployeeScreen(
     navController: NavHostController,
@@ -397,6 +400,7 @@ fun ConatctDetails(
     }
 }
 
+@RequiresApi(Build.VERSION_CODES.O)
 @Composable
 fun SalarySchemeScreen(
     viewModel: AddEmpViewModel
@@ -712,6 +716,7 @@ fun PaymentItemCard(
     Spacer(modifier = modifier.height(20.dp))
 }
 
+@RequiresApi(Build.VERSION_CODES.O)
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun PaymentBottomSheet(
